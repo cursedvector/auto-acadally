@@ -1,0 +1,8 @@
+# Signing keys - NEVER commit or push
+*.pem
+*.key
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
