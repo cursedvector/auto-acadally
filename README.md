@@ -21,16 +21,8 @@ A Chrome Manifest V3 extension that solves Acadally quizzes and Boost challenges
 2. Open `chrome://extensions` in your browser and enable **Developer mode** (top right).
 3. Click **Load unpacked** and select the `Auto Acadally` folder.
 
-### Option 2: Self-Hosted `.crx` with Auto-Updates (Brave / Chromium / Linux Chrome)
-1. Download `acadally-quiz-solver.crx` from [Releases](https://github.com/cursedvector/auto-acadally/releases) or [`docs/acadally-quiz-solver.crx`](https://cursedvector.github.io/auto-acadally/acadally-quiz-solver.crx).
-2. Open `brave://extensions` (or `chrome://extensions` on Linux/Chromium) and turn **ON** **Developer mode**.
-3. **Drag and drop** the `.crx` file onto the Extensions page and click **Add extension**.
-4. The extension will automatically check `https://cursedvector.github.io/auto-acadally/updates.xml` for new versions.
-
-<details>
-<summary>Windows Chrome Enterprise Policy (optional for standard Windows Chrome `.crx` auto-updates)</summary>
-
-Run in an **Administrator** PowerShell window:
+### Option 2: Self-Hosted `.crx` with Auto-Updates (Windows Chrome)
+Standard Windows Chrome blocks drag-and-dropping off-store `.crx` files with `REQUIRED_PROOF_MISSING`. To install the self-hosted `.crx` with automatic updates from GitHub Pages, run this in an **Administrator** PowerShell window:
 
 ```powershell
 $path = "HKLM:\SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist"
@@ -38,9 +30,19 @@ New-Item -Path $path -Force | Out-Null
 Set-ItemProperty -Path $path -Name "1" -Value "mkggikcbijhkmkhppgiphbdiecmlhpno;https://cursedvector.github.io/auto-acadally/updates.xml"
 ```
 
-Restart Chrome (or open `chrome://policy` → **Reload policies**). To remove later, delete the `ExtensionInstallForcelist` registry entry.
+Then restart Chrome (or open `chrome://policy` → **Reload policies**). Chrome will install and auto-update the extension from `https://cursedvector.github.io/auto-acadally/updates.xml`.
 
-</details>
+To uninstall later (Administrator PowerShell):
+
+```powershell
+Remove-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Google\Chrome\ExtensionInstallForcelist" -Name "1"
+```
+
+### Option 3: Self-Hosted `.crx` Drag-and-Drop (Brave / Chromium / Linux Chrome)
+1. Download `acadally-quiz-solver.crx` from [Releases](https://github.com/cursedvector/auto-acadally/releases) or [`docs/acadally-quiz-solver.crx`](https://cursedvector.github.io/auto-acadally/acadally-quiz-solver.crx).
+2. Open `brave://extensions` (or `chrome://extensions` on Linux/Chromium) and turn **ON** **Developer mode**.
+3. **Drag and drop** the `.crx` file onto the Extensions page and click **Add extension**.
+4. The extension will automatically check `https://cursedvector.github.io/auto-acadally/updates.xml` for new versions.
 
 ---
 
